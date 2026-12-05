@@ -1,0 +1,36 @@
+package main
+
+import (
+	"fmt"
+	"net"
+)
+
+
+
+func main(){
+	listner, err := net.Listen("tcp", ":8080")
+	if err != nil {
+		panic(err)
+	}
+	defer listner.Close()
+	fmt.Println("server started")
+	for{
+
+		conn, err  := listner.Accept()
+		if err != nil {
+			fmt.Println(err)
+		}
+		go HandleConn(conn)
+
+	}
+}
+
+func HandleConn(conn net.Conn){
+	buff := make([]byte, 1024)
+
+	_, err := conn.Read(buff)
+	if err != nil {
+		fmt.Println(err)
+	}
+	fmt.Println(string(buff))
+}
