@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net"
+	"os"
 )
 
 
@@ -14,6 +15,10 @@ func main(){
 	}
 	defer listner.Close()
 	fmt.Println("server started")
+	fmt.Println("process ID")
+	fmt.Println(os.Getpid)
+
+
 	for{
 
 		conn, err  := listner.Accept()
