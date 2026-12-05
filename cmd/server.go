@@ -16,7 +16,8 @@ func main(){
 	defer listner.Close()
 	fmt.Println("server started")
 	fmt.Println("process ID")
-	fmt.Println(os.Getpid)
+	pid := os.Getpid()
+	fmt.Println(pid)
 
 
 	for{
