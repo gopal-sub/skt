@@ -39,7 +39,8 @@ func HandleConn(conn net.Conn){
 	for{
 		_, err := conn.Read(buff)
 		if err == io.EOF{
-			return
+			fmt.Println("Client sent FIN")
+            select {}
 		}
 		if err != nil {
 			fmt.Println(err)
