@@ -39,4 +39,7 @@ func HandleConn(conn net.Conn){
 		fmt.Println(err)
 	}
 	fmt.Println(string(buff))
+	buff = append(buff, []byte("hi there")...)
+	clear(buff)
+	conn.Write(buff)
 }
