@@ -8,7 +8,7 @@ import (
 )
 
 
-
+var heldConn net.Conn
 func main(){
 	listner, err := net.Listen("tcp", ":8080")
 	if err != nil {
@@ -40,6 +40,7 @@ func HandleConn(conn net.Conn){
 		_, err := conn.Read(buff)
 		if err == io.EOF{
 			fmt.Println("Client sent FIN")
+			heldConn = conn
             select {}
 		}
 		if err != nil {
