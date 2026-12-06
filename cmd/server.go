@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"net"
 	"os"
 )
@@ -14,6 +15,7 @@ func main(){
 		panic(err)
 	}
 	defer listner.Close()
+
 	fmt.Println("server started")
 	fmt.Println("process ID")
 	pid := os.Getpid()
@@ -36,6 +38,9 @@ func HandleConn(conn net.Conn){
 
 	for{
 		_, err := conn.Read(buff)
+		if err == io.EOF{
+			return
+		}
 		if err != nil {
 			fmt.Println(err)
 		}
