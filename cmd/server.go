@@ -34,13 +34,17 @@ func main(){
 func HandleConn(conn net.Conn){
 	buff := make([]byte, 1024)
 
-	_, err := conn.Read(buff)
-	if err != nil {
-		fmt.Println(err)
+	for{
+		_, err := conn.Read(buff)
+		if err != nil {
+			fmt.Println(err)
+		}
+		fmt.Println(string(buff))
+		clear(buff)
+		buff = append(buff, []byte("hi there")...)
+		conn.Write(buff)
+		clear(buff)
+
 	}
-	fmt.Println(string(buff))
-	clear(buff)
-	buff = append(buff, []byte("hi there")...)
-	conn.Write(buff)
-	clear(buff)
+
 }
